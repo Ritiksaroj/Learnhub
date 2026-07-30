@@ -1,0 +1,43 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('electronAPI', {
+  getState: () => ipcRenderer.invoke('get-state'),
+  saveState: (state) => ipcRenderer.invoke('save-state', state),
+  verifyPin: (pin) => ipcRenderer.invoke('verify-pin', pin),
+  getMockVideos: () => ipcRenderer.invoke('get-mock-videos'),
+  resolveRequest: (profileId, requestId, action) => ipcRenderer.invoke('resolve-request', { profileId, requestId, action }),
+  addCreator: (profileId, creator) => ipcRenderer.invoke('add-creator', { profileId, creator }),
+  removeCreator: (profileId, creatorName) => ipcRenderer.invoke('remove-creator', { profileId, creatorName }),
+  unblockCreator: (profileId, creatorName) => ipcRenderer.invoke('unblock-creator', { profileId, creatorName }),
+  addKeyword: (profileId, keyword) => ipcRenderer.invoke('add-keyword', { profileId, keyword }),
+  removeKeyword: (profileId, keyword) => ipcRenderer.invoke('remove-keyword', { profileId, keyword }),
+  addProfile: (profile) => ipcRenderer.invoke('add-profile', profile),
+  editProfile: (profile) => ipcRenderer.invoke('edit-profile', profile),
+  deleteProfile: (profileId) => ipcRenderer.invoke('delete-profile', profileId),
+  submitUnlockRequest: (profileId, video) => ipcRenderer.invoke('submit-unlock-request', { profileId, video }),
+  addActivity: (profileId, activity) => ipcRenderer.invoke('add-activity', { profileId, activity }),
+  emergencyAction: (action, amount) => ipcRenderer.invoke('emergency-action', { action, amount }),
+  openExternal: (url) => ipcRenderer.invoke('open-external', url),
+  addCustomVideo: (profileId, video) => ipcRenderer.invoke('add-custom-video', { profileId, video }),
+  openChildWindow: () => ipcRenderer.invoke('open-child-window'),
+  authenticateUser: (email, password) => ipcRenderer.invoke('authenticate-user', { email, password }),
+  registerUser: (name, email, password, role, profileId, code) => ipcRenderer.invoke('register-user', { name, email, password, role, profileId, code }),
+  sendSignupCode: (email) => ipcRenderer.invoke('send-signup-code', { email }),
+  forgotPassword: (email) => ipcRenderer.invoke('forgot-password', { email }),
+  verifyForgotOtp: (email, otp, token) => ipcRenderer.invoke('verify-forgot-otp', { email, otp, token }),
+  resetPassword: (email, resetToken, newPassword) => ipcRenderer.invoke('reset-password', { email, resetToken, newPassword }),
+  logoutUser: () => ipcRenderer.invoke('logout-user'),
+  setFullScreen: (flag) => ipcRenderer.invoke('set-fullscreen', flag),
+  addApprovedApp: (appData) => ipcRenderer.invoke('add-approved-app', appData),
+  removeApprovedApp: (appId) => ipcRenderer.invoke('remove-approved-app', appId),
+  addTask: (profileId, task) => ipcRenderer.invoke('add-task', { profileId, task }),
+  completeTask: (profileId, taskId) => ipcRenderer.invoke('complete-task', { profileId, taskId }),
+  deleteTask: (profileId, taskId) => ipcRenderer.invoke('delete-task', { profileId, taskId }),
+  addReward: (profileId, reward) => ipcRenderer.invoke('add-reward', { profileId, reward }),
+  redeemReward: (profileId, rewardId) => ipcRenderer.invoke('redeem-reward', { profileId, rewardId }),
+  sendChatMessage: (profileId, sender, text) => ipcRenderer.invoke('send-chat-message', { profileId, sender, text }),
+  verifyChildPin: (profileId, pin) => ipcRenderer.invoke('verify-child-pin', { profileId, pin }),
+  onStateUpdated: (callback) => {
+    ipcRenderer.on('state-updated', (_event, state) => callback(state));
+  }
+});

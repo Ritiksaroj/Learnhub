@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parent Content Control Dashboard</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- AUTHENTICATION SCREEN (Sign In / Sign Up / Forgot Password) -->
+  <div id="auth-container" class="auth-container">
+    <div class="auth-box">
+      <!-- Pastel Academic Study Background Banner -->
+      <div class="auth-banner" style="width: 100%; height: 110px; background: linear-gradient(135deg, #E6F4EA 0%, #D1E7DD 50%, #C3E6CB 100%); border-radius: var(--radius-lg); margin-bottom: 20px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; border: 1.5px solid rgba(16, 185, 129, 0.25); box-shadow: inset 0 2px 8px rgba(255,255,255,0.8);">
+        <svg width="100%" height="100%" viewBox="0 0 400 110" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <!-- Soft Pastel Circles & Decorative Shapes -->
+          <circle cx="40" cy="25" r="30" fill="#A7F3D0" opacity="0.6"/>
+          <circle cx="360" cy="85" r="40" fill="#6EE7B7" opacity="0.5"/>
+          <rect x="290" y="10" width="45" height="45" rx="12" fill="#34D399" opacity="0.35" transform="rotate(15 312 32)"/>
+          
+          <!-- Graduation Cap Icon -->
+          <g transform="translate(50, 35) scale(1.2)" opacity="0.9">
+            <polygon points="20,5 38,15 20,25 2,15" fill="#059669"/>
+            <polygon points="8,19 8,26 20,32 32,26 32,19 20,25" fill="#10B981"/>
+            <line x1="34" y1="16" x2="34" y2="28" stroke="#047857" stroke-width="2"/>
+            <circle cx="34" cy="29" r="2" fill="#047857"/>
+          </g>
+
+          <!-- Stack of Academic Study Books -->
+          <g transform="translate(175, 30) scale(1.15)" opacity="0.95">
+            <rect x="5" y="35" width="45" height="9" rx="2" fill="#10B981"/>
+            <rect x="9" y="24" width="40" height="9" rx="2" fill="#34D399"/>
+            <rect x="13" y="13" width="34" height="9" rx="2" fill="#A7F3D0"/>
+            <polygon points="34,2 43,13 34,13" fill="#059669"/>
+          </g>
+
+          <!-- Science Atom / Molecules Icon -->
+          <g transform="translate(295, 30) scale(1.15)" opacity="0.9">
+            <ellipse cx="20" cy="20" rx="18" ry="6" fill="none" stroke="#059669" stroke-width="2.2" transform="rotate(30 20 20)"/>
+            <ellipse cx="20" cy="20" rx="18" ry="6" fill="none" stroke="#10B981" stroke-width="2.2" transform="rotate(-30 20 20)"/>
+            <circle cx="20" cy="20" r="4.5" fill="#047857"/>
+          </g>
+          
+          <!-- Floating Stars & Sparkles -->
+          <path d="M 120 20 Q 120 25 125 25 Q 120 25 120 30 Q 120 25 115 25 Q 120 25 120 20 Z" fill="#059669" opacity="0.75"/>
+          <path d="M 255 70 Q 255 75 260 75 Q 255 75 255 80 Q 255 75 250 75 Q 255 75 255 70 Z" fill="#10B981" opacity="0.85"/>
+        </svg>
+      </div>
+
+      <div class="auth-logo">
+        <img src="sitnstudy-logo.jpg" alt="SitnStudy Logo" class="sitnstudy-logo-img">
+        <h2>SitnStudy</h2>
+        <p>Parental Control & Safe Learning Portal</p>
+      </div>
+
+      <!-- ROLE SELECT LANDING VIEW (PARENT OR CHILD) -->
+      <div id="auth-role-view" class="auth-view">
+        <div style="text-align: center; margin-bottom: 20px;">
+          <h3 style="font-size: 18px; font-weight: 700; color: var(--color-text-title); margin-bottom: 4px;">Welcome! Choose Portal</h3>
+          <p class="auth-sub" style="font-size: 13px; color: var(--color-text-muted);">Select whether you are a Parent or Child to continue</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+          <!-- Parent Portal Card Button -->
+          <button type="button" class="mode-select-btn" onclick="window.showAuthView('signin');" style="display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; background: #ECFDF5; border: 2px solid #A7F3D0; border-radius: var(--radius-md); text-align: left; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.borderColor='var(--color-primary)'; this.style.transform='translateY(-2px)';" onmouseout="this.style.borderColor='#A7F3D0'; this.style.transform='none';">
+            <img src="parent-logo.jpg" alt="Parent Portal Logo" style="width: 44px; height: 44px; border-radius: 12px; object-fit: cover; flex-shrink: 0;">
+            <div style="flex: 1;">
+              <h4 style="font-size: 15px; font-weight: 700; color: var(--color-text-title); margin-bottom: 2px;">Parent Portal</h4>
+              <p style="font-size: 12px; color: var(--color-text-muted); margin: 0;">Sign in with Password to manage rules & screen time</p>
+            </div>
+            <i data-lucide="chevron-right" style="color: var(--color-primary);"></i>
+          </button>
+
+          <!-- Child Hub Card Button -->
+          <button type="button" class="mode-select-btn" onclick="window.showAuthView('child-pin');" style="display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; background: #EFF6FF; border: 2px solid #BFDBFE; border-radius: var(--radius-md); text-align: left; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.borderColor='#3B82F6'; this.style.transform='translateY(-2px)';" onmouseout="this.style.borderColor='#BFDBFE'; this.style.transform='none';">
+            <img src="child-logo.png" alt="Child Learning Hub Logo" style="width: 44px; height: 44px; border-radius: 12px; object-fit: cover; flex-shrink: 0;">
+            <div style="flex: 1;">
+              <h4 style="font-size: 15px; font-weight: 700; color: var(--color-text-title); margin-bottom: 2px;">Child Learning Hub</h4>
+              <p style="font-size: 12px; color: var(--color-text-muted); margin: 0;">Select child profile & enter 4-digit PIN to study</p>
+            </div>
+            <i data-lucide="chevron-right" style="color: #3B82F6;"></i>
+          </button>
+        </div>
+
+        <div class="auth-footer-text" style="text-align: center; font-size: 13px; color: var(--color-text-muted);">
+          New parent? <a href="#" onclick="event.preventDefault(); window.showAuthView('signup');" style="color: var(--color-primary); font-weight: 700; text-decoration: none;">Create an account here</a>
+        </div>
+      </div>
+      
+      <!-- SIGN IN VIEW -->
+      <div id="auth-signin-view" class="auth-view hidden">
+        <h3>Parent Sign In</h3>
+        <p class="auth-sub">Enter your email and password to access your account</p>
+        
+        <form id="signinForm" onsubmit="event.preventDefault(); window.handleSignInSubmit();">
+          <div class="form-group">
+            <label for="signinEmail">Email Address <span class="required" style="color:var(--color-danger);">*</span></label>
+            <input type="email" id="signinEmail" class="form-control" placeholder="e.g. parent@gmail.com" required>
+          </div>
+          <div class="form-group">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <label for="signinPassword" style="margin-bottom: 0;">Password <span class="required" style="color:var(--color-danger);">*</span></label>
+              <a href="auth/forgot-password.html" id="authForgotLink" onclick="event.preventDefault(); window.location.href='auth/forgot-password.html';" class="auth-link" style="font-size: 12px; color: var(--color-primary); text-decoration: none; font-weight: 600;">Forgot password?</a>
+            </div>
+            <input type="password" id="signinPassword" class="form-control" placeholder="••••••••" required>
+          </div>
+          <div id="signinErrorMsg" class="auth-error hidden" style="color: var(--color-danger); font-size: 13px; font-weight: 600; margin-bottom: 15px;"></div>
+          
+          <button type="submit" class="btn btn-primary auth-submit-btn" style="width: 100%; margin-top: 10px;">Sign In</button>
+        </form>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; font-size: 13px;">
+          <a href="#" onclick="event.preventDefault(); window.showAuthView('role');" style="color: var(--color-text-muted); text-decoration: none; font-weight: 600;">← Back to Select Role</a>
+          <div>Don't have an account? <a href="#" id="goToSignUpLink" onclick="event.preventDefault(); window.showAuthView('signup');" style="color: var(--color-primary); font-weight: 700; text-decoration: none;">Create one</a></div>
+        </div>
+      </div>
+
+      <!-- CHILD PIN VIEW -->
+      <div id="auth-child-pin-view" class="auth-view hidden">
+        <h3>Child Learning Portal</h3>
+        <p class="auth-sub">Select profile and enter 4-digit PIN to enter</p>
+        
+        <form id="childPinAuthForm" onsubmit="event.preventDefault(); window.handleChildPinSubmit();">
+          <div class="form-group">
+            <label for="childProfileAuthSelect">Select Child Profile <span class="required" style="color:var(--color-danger);">*</span></label>
+            <select id="childProfileAuthSelect" class="form-control">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="childAuthPinInput">4-Digit Security PIN <span class="required" style="color:var(--color-danger);">*</span></label>
+            <input type="password" id="childAuthPinInput" class="form-control" placeholder="••••" maxlength="4" style="text-align: center; font-size: 22px; letter-spacing: 0.4em; font-weight: 700;" required>
+          </div>
+          <div id="childPinAuthErrorMsg" class="auth-error hidden" style="color: var(--color-danger); font-size: 13px; font-weight: 600; margin-bottom: 15px;"></div>
+          
+          <button type="submit" class="btn btn-primary auth-submit-btn" style="width: 100%; margin-top: 10px; background: #3B82F6; border-color: #3B82F6;">Enter Safe Learning Zone</button>
+        </form>
+
+        <div style="text-align: center; margin-top: 20px; font-size: 13px;">
+          <a href="#" onclick="event.preventDefault(); window.showAuthView('role');" style="color: var(--color-text-muted); text-decoration: none; font-weight: 600;">← Back to Select Role</a>
+        </div>
+      </div>
+
+      <!-- SIGN UP VIEW -->
+      <div id="auth-signup-view" class="auth-view hidden">
+        <h3>Create Account</h3>
+        <p class="auth-sub">Register to set up parental controls and child profiles</p>
+        
+        <form id="signupForm" onsubmit="event.preventDefault(); window.handleSignUpSubmit();">
+          <div class="form-group">
+            <label for="signupName">Full Name <span class="required" style="color:var(--color-danger);">*</span></label>
+            <input type="text" id="signupName" class="form-control" placeholder="e.g. John Doe" required>
+          </div>
+          <div class="form-group">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <label for="signupEmail" style="margin-bottom:0;">Email Address <span class="required" style="color:var(--color-danger);">*</span></label>
+              <button type="button" id="sendSignupCodeBtn" onclick="window.sendSignupVerificationCode();" class="btn btn-secondary btn-sm" style="padding: 2px 8px; font-size: 10px; font-weight: 700; background: #ECFDF5; color: var(--color-primary); border-color: rgba(16,185,129,0.3);">Send Code</button>
+            </div>
+            <input type="email" id="signupEmail" class="form-control" placeholder="e.g. user@domain.com" required>
+          </div>
+
+          <!-- Email Verification Code Field -->
+          <div id="signupCodeGroup" class="form-group hidden" style="background: #F0FDF4; border: 1.5px solid rgba(16, 185, 129, 0.3); padding: 10px; border-radius: 8px;">
+            <label for="signupCode" style="font-size: 11px; font-weight: 700; color: var(--color-primary);">Enter 4-Digit Verification Code <span class="required" style="color:var(--color-danger);">*</span></label>
+            <input type="text" id="signupCode" class="form-control" placeholder="e.g. 4829" style="background: white; border-color: var(--color-primary);">
+            <div id="signupCodeSuccessMsg" style="font-size: 11px; color: var(--color-primary); font-weight: 700; margin-top: 4px; display: none;"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="signupRole">I am a <span class="required" style="color:var(--color-danger);">*</span></label>
+            <select id="signupRole" class="form-control" required>
+              <option value="parent" selected>Parent (Administrator)</option>
+              <option value="child">Child / Student (Learner)</option>
+            </select>
+          </div>
+          
+          <!-- Child Profile selection (only shown if Child role is selected) -->
+          <div id="signupChildProfileGroup" class="form-group hidden">
+            <label for="signupChildProfileId">Link to Child Profile <span class="required" style="color:var(--color-danger);">*</span></label>
+            <select id="signupChildProfileId" class="form-control">
+              <!-- Dynamically populated -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="signupPassword">Password <span class="required" style="color:var(--color-danger);">*</span></label>
+            <input type="password" id="signupPassword" class="form-control" placeholder="Min 8 chars, uppercase, digit & symbol" minlength="8" required onfocus="document.getElementById('signupPassRequirements').style.display='block';" oninput="window.checkSignUpPasswordStrength(this.value)">
+            
+            <!-- Live Password Requirements Helper (shown while typing) -->
+            <div id="signupPassRequirements" style="display: none; background: #F8FAFC; border: 1.5px solid #E2E8F0; border-radius: 8px; padding: 10px 12px; margin-top: 8px; font-size: 11px; color: #64748B;">
+              <span style="font-weight: 700; color: #334155; display: block; margin-bottom: 6px;">Password must contain:</span>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                <span id="signup-req-len" style="display: flex; align-items: center; gap: 4px; color: #94A3B8;"><span>✕</span> 8+ characters</span>
+                <span id="signup-req-upper" style="display: flex; align-items: center; gap: 4px; color: #94A3B8;"><span>✕</span> Uppercase (A-Z)</span>
+                <span id="signup-req-lower" style="display: flex; align-items: center; gap: 4px; color: #94A3B8;"><span>✕</span> Lowercase (a-z)</span>
+                <span id="signup-req-num" style="display: flex; align-items: center; gap: 4px; color: #94A3B8;"><span>✕</span> Number (0-9)</span>
+                <span id="signup-req-spec" style="display: flex; align-items: center; gap: 4px; color: #94A3B8; grid-column: span 2;"><span>✕</span> Special character (!@#$%^&*)</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="signupConfirmPassword">Confirm Password <span class="required" style="color:var(--color-danger);">*</span></label>
+            <input type="password" id="signupConfirmPassword" class="form-control" placeholder="••••••••" required>
+          </div>
+          <div id="signupErrorMsg" class="auth-error hidden" style="color: var(--color-danger); font-size: 13px; font-weight: 600; margin-bottom: 15px;"></div>
+          
+          <button type="submit" class="btn btn-primary auth-submit-btn" style="width: 100%; margin-top: 10px;">Verify Code & Register</button>
+        </form>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; font-size: 13px;">
+          <a href="#" onclick="event.preventDefault(); window.showAuthView('role');" style="color: var(--color-text-muted); text-decoration: none; font-weight: 600;">← Back to Select Role</a>
+          <div>Already have an account? <a href="#" id="goToSignInLink" onclick="event.preventDefault(); window.showAuthView('signin');" style="color: var(--color-primary); font-weight: 700; text-decoration: none;">Sign In</a></div>
+        </div>
+      </div>
+
+      <!-- FORGOT PASSWORD VIEW -->
+      <div id="auth-forgot-view" class="auth-view hidden">
+        <h3>Forgot Password</h3>
+        <p class="auth-sub">Enter your email and we'll send a reset code</p>
+        
+        <form id="forgotForm" onsubmit="event.preventDefault(); window.handleForgotSubmit();">
+          <div class="form-group" id="forgotEmailGroup">
+            <label for="forgotEmail">Email Address <span class="required" style="color:var(--color-danger);">*</span></label>
+            <input type="email" id="forgotEmail" class="form-control" placeholder="e.g. parent@gmail.com" required>
+          </div>
+          <div id="forgotErrorMsg" class="auth-error hidden" style="color: var(--color-danger); font-size: 13px; font-weight: 600; margin-bottom: 15px;"></div>
+          <div id="forgotSuccessMsg" class="auth-success" style="color: var(--color-success); font-size: 13px; font-weight: 600; margin-bottom: 15px; display: none;"></div>
+          
+          <button type="submit" id="forgotSubmitBtn" class="btn btn-primary auth-submit-btn" style="width: 100%; margin-top: 10px;">Send Reset Code</button>
+          
+          <!-- Code Verification Form (hidden initially) -->
+          <div id="forgotResetGroup" class="hidden" style="margin-top: 20px; border-top: 1.5px dashed rgba(16, 185, 129, 0.3); padding-top: 20px; animation: fadeIn 0.3s ease;">
+            
+            <div style="background: linear-gradient(135deg, #ECFDF5 0%, #F0FDF4 100%); border: 1.5px solid #A7F3D0; border-radius: 16px; padding: 20px 16px; margin-bottom: 20px; text-align: center; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.08);">
+              <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 12px;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background: #10B981; color: white; display: flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);">
+                  <i data-lucide="shield-check" style="width: 18px; height: 18px;"></i>
+                </div>
+                <span style="font-size: 14px; font-weight: 700; color: #065F46;">Enter 4-Digit Verification Code</span>
+              </div>
+              
+              <!-- 4-Digit Interactive OTP Box Group -->
+              <div class="otp-input-container" style="display: flex; justify-content: center; gap: 12px; margin: 16px 0;">
+                <input type="text" maxlength="1" class="otp-digit-box" id="otp-digit-1" autocomplete="off" placeholder="•">
+                <input type="text" maxlength="1" class="otp-digit-box" id="otp-digit-2" autocomplete="off" placeholder="•">
+                <input type="text" maxlength="1" class="otp-digit-box" id="otp-digit-3" autocomplete="off" placeholder="•">
+                <input type="text" maxlength="1" class="otp-digit-box" id="otp-digit-4" autocomplete="off" placeholder="•">
+              </div>
+
+              <!-- Hidden input for backwards compatibility -->
+              <input type="hidden" id="forgotResetCode" value="">
+
+              <button type="button" id="verifyForgotOtpBtn" onclick="window.handleVerifyForgotOtp();" class="btn btn-primary" style="width: 100%; margin-top: 12px; background: linear-gradient(135deg, #10B981 0%, #059669 100%); border: none; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 4px 12px rgba(16,185,129,0.25);">
+                <i data-lucide="shield-check" style="width: 16px; height: 16px;"></i>
+                <span>Verify Code</span>
+              </button>
+
+              <div id="forgotOtpVerifyStatus" style="display: none; margin-top: 10px; font-size: 12px; font-weight: 700; padding: 8px 12px; border-radius: 8px;"></div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 12px; padding: 0 4px;">
+                <span style="color: var(--color-text-muted);">Didn't get code?</span>
+                <button type="button" id="forgotResendCodeBtn" onclick="window.handleResendForgotOtp();" style="background: none; border: none; color: var(--color-primary); font-weight: 700; cursor: pointer; text-decoration: underline; font-size: 12px;">Resend Code (30s)</button>
+              </div>
+            </div>
+
+            <!-- New Password Section (Unlocked after OTP JWT Verification) -->
+            <div id="forgotNewPasswordGroup" style="opacity: 0.5; pointer-events: none; transition: all 0.3s ease;">
+              <div class="form-group">
+                <label for="forgotNewPassword">New Password <span class="required" style="color:var(--color-danger);">*</span></label>
+                <div style="position: relative;">
+                  <input type="password" id="forgotNewPassword" class="form-control" placeholder="Minimum 6 characters" minlength="6" style="padding-right: 42px;" oninput="window.updateForgotPassStrength(this.value)" disabled>
+                  <button type="button" onclick="window.toggleForgotPassVisibility()" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--color-text-muted);">
+                    <i data-lucide="eye" id="forgotPassEyeIcon" style="width: 18px; height: 18px;"></i>
+                  </button>
+                </div>
+                <div id="forgotPassStrengthTrack" style="height: 4px; width: 100%; background: #E2E8F0; border-radius: 2px; margin-top: 6px; overflow: hidden;">
+                  <div id="forgotPassStrengthBar" style="height: 100%; width: 0%; background: var(--color-danger); transition: all 0.3s ease;"></div>
+                </div>
+              </div>
+
+              <button type="button" id="forgotResetPasswordBtn" class="btn btn-primary auth-submit-btn" style="width: 100%; margin-top: 10px;" onclick="window.handleResetPasswordSubmit();" disabled>
+                <i data-lucide="key" style="width: 16px; height: 16px; vertical-align: middle; margin-right: 6px;"></i> Reset Password & Sign In
+              </button>
+            </div>
+          </div>
+        </form>
+        
+        <div class="auth-footer-text" style="text-align: center; margin-top: 20px; font-size: 13px; color: var(--color-text-muted);">
+          Remember your password? <a href="#" id="goToSignInFromForgotLink" style="color: var(--color-primary); font-weight: 700; text-decoration: none;">Back to Sign In</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="dashboard-container hidden">
+    
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="sitnstudy-logo.jpg" alt="SitnStudy Logo" class="brand-logo-img">
+        <div class="brand-text">
+          <h1>SitnStudy</h1>
+          <span>Parent Portal</span>
+        </div>
+      </div>
+
+      <!-- Child Profile Selector -->
+      <div class="profile-selector-box">
+        <label class="section-label">Active Child Profile</label>
+        <div class="profile-dropdown" id="profileDropdown">
+          <div class="profile-current" id="currentProfileBtn">
+            <img id="currentProfileAvatar" src="https://api.dicebear.com/7.x/adventurer/svg?seed=Leo" alt="Leo">
+            <div class="profile-info">
+              <span class="profile-name" id="currentProfileName">Leo</span>
+              <span class="profile-age" id="currentProfileAge">Age 6</span>
+            </div>
+            <i data-lucide="chevron-down" class="dropdown-chevron"></i>
+          </div>
+          <div class="profile-menu" id="profileMenu">
+            <!-- Populated dynamically -->
+            <div class="add-profile-btn" id="sidebarAddProfileBtn">
+              <i data-lucide="plus-circle"></i>
+              <span>Add Child Profile</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="sidebar-nav">
+        <ul>
+          <li>
+            <a href="#" class="nav-item active" data-tab="dashboard">
+              <i data-lucide="layout-dashboard"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-tab="profiles">
+              <i data-lucide="users"></i>
+              <span>Child Profiles</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-tab="content-control">
+              <i data-lucide="sliders"></i>
+              <span>Content Control</span>
+              <span class="badge" id="pendingApprovalsBadge">3</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-tab="apps-tasks">
+              <i data-lucide="globe"></i>
+              <span>Approved Apps & Tasks</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-tab="messaging">
+              <i data-lucide="message-square"></i>
+              <span>Two-Way Chat</span>
+              <span class="badge" id="unreadMessagesBadge" style="background: #3B82F6;">2</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-tab="screen-time">
+              <i data-lucide="clock"></i>
+              <span>Screen Time</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-tab="activity-reports">
+              <i data-lucide="bar-chart-3"></i>
+              <span>Activity Reports</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-tab="settings">
+              <i data-lucide="settings"></i>
+              <span>Settings</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" onclick="event.preventDefault(); window.showPortalLanding();">
+              <i data-lucide="layout-grid"></i>
+              <span>Choose Portal</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" onclick="handleLogOut(); return false;" id="parentLogoutBtn" style="color: var(--color-danger); transition: all 0.2s;" onmouseover="this.style.backgroundColor='rgba(239, 68, 68, 0.05)';" onmouseout="this.style.backgroundColor='transparent';">
+              <i data-lucide="log-out"></i>
+              <span>Logout</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div class="user-avatar">P</div>
+          <div class="user-details">
+            <span class="user-name">Parent Account</span>
+            <span class="user-role">Administrator</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- PANE: DASHBOARD -->
+      <div id="pane-dashboard" class="tab-pane">
+        <header class="content-header">
+          <div class="header-title">
+            <h2>Dashboard Overview</h2>
+            <p>Welcome back! Here is a summary of <strong class="child-name-insert">Leo</strong>'s activity today.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary btn-icon" onclick="window.showPortalLanding();">
+              <i data-lucide="layout-grid"></i>
+              <span>Switch Portal</span>
+            </button>
+            <button class="btn btn-secondary btn-icon" id="dashboardPreviewChildBtn">
+              <i data-lucide="eye"></i>
+              <span>Preview Child View</span>
+            </button>
+            <button class="btn btn-secondary btn-icon" id="dashboardStandaloneChildBtn" style="background-color: var(--color-success-light); color: var(--color-success); border-color: rgba(16,185,129,0.15);">
+              <i data-lucide="monitor"></i>
+              <span>Launch Child App Window</span>
+            </button>
+            <button class="btn btn-danger-light btn-icon" id="dashboardLockBtn">
+              <i data-lucide="lock"></i>
+              <span>Lock Device</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Metric Grid -->
+        <div class="dashboard-metrics-grid">
+          <div class="metric-card bg-primary-grad">
+            <div class="metric-header">
+              <span>Screen Time Today</span>
+              <i data-lucide="clock"></i>
+            </div>
+            <div class="metric-value" id="dashScreenTimeVal">45m / 60m</div>
+            <div class="metric-progress">
+              <div class="progress-bar-fill" id="dashScreenTimeProgress" style="width: 75%;"></div>
+            </div>
+            <span class="metric-subtext" id="dashScreenTimeSubtext">Downtime begins at 8:00 PM</span>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-header">
+              <span>Pending Approvals</span>
+              <i data-lucide="video"></i>
+            </div>
+            <div class="metric-value" id="dashPendingVal">3</div>
+            <div class="metric-link" id="dashPendingLink">
+              <span>Review Requests</span>
+              <i data-lucide="arrow-right"></i>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-header">
+              <span>Blocked Attempts</span>
+              <i data-lucide="shield-alert"></i>
+            </div>
+            <div class="metric-value" id="dashBlockedVal">4</div>
+            <span class="metric-subtext">Restricted keywords or creators blocked</span>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-header">
+              <span>Active Policy</span>
+              <i data-lucide="sliders"></i>
+            </div>
+            <div class="metric-value" id="dashPolicyVal">Whitelist Only</div>
+            <div class="metric-link" id="dashPolicyLink">
+              <span>Adjust Rules</span>
+              <i data-lucide="sliders"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-grid" style="margin-top: 24px;">
+          <!-- Left Column: Activity Feed -->
+          <div class="grid-col-8">
+            <section class="dashboard-card">
+              <div class="card-header">
+                <div class="header-text">
+                  <h3>Recent Activity Log</h3>
+                  <p>Real-time updates of video views, search terms, and block triggers.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="timeline" id="dashboardActivityTimeline">
+                  <!-- Dynamically populated timeline items -->
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column: Device Status & Quick Rules -->
+          <div class="grid-col-4">
+            <section class="dashboard-card">
+              <div class="card-header">
+                <div class="header-text">
+                  <h3>Connected Device</h3>
+                  <p>Linked devices and screen status.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="device-list" id="dashboardDeviceList">
+                  <!-- Dynamically populated device info -->
+                </div>
+              </div>
+            </section>
+            
+            <section class="dashboard-card" style="margin-top: 24px;">
+              <div class="card-header">
+                <div class="header-text">
+                  <h3>Quick Restrictions</h3>
+                  <p>Fast controls for immediate override.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="toggle-list">
+                  <div class="toggle-item">
+                    <div class="toggle-text">
+                      <span class="toggle-title">Strict Educational Filter</span>
+                      <span class="toggle-desc">Auto-hide entertainment.</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="dashQuickEduToggle">
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+                  <div class="toggle-item" style="margin-top: 12px;">
+                    <div class="toggle-text">
+                      <span class="toggle-title">Block All Searches</span>
+                      <span class="toggle-desc">Prevent keyword query entirely.</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="dashQuickSearchBlock">
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANE: CHILD PROFILES -->
+      <div id="pane-profiles" class="tab-pane hidden">
+        <header class="content-header">
+          <div class="header-title">
+            <h2>Child Profiles</h2>
+            <p>Manage configurations, devices, and age groups for each child.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-primary btn-icon" id="addProfileTopBtn">
+              <i data-lucide="plus-circle"></i>
+              <span>Add Child Profile</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="profiles-grid" id="childProfilesGrid">
+          <!-- Dynamically populated child profile cards -->
+        </div>
+      </div>
+
+      <!-- PANE: CONTENT CONTROL (Original Content Control page, wrapped) -->
+      <div id="pane-content-control" class="tab-pane hidden">
+        <header class="content-header">
+          <div class="header-title">
+            <h2>Content Control</h2>
+            <p>Customize what content <strong class="child-name-insert">Leo</strong> can search, watch, and learn from.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary btn-icon" id="previewChildViewBtn">
+              <i data-lucide="eye"></i>
+              <span>Preview Child View</span>
+            </button>
+            <button class="btn btn-primary" id="saveChangesTopBtn">
+              <i data-lucide="save"></i>
+              <span>Save Changes</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="content-grid">
+          <!-- Section: Content Approval (Left Column) -->
+          <div class="grid-col-8">
+            <!-- Video Request Approval -->
+            <section class="dashboard-card" id="approvalSection">
+              <div class="card-header">
+                <div class="header-text">
+                  <h3>Pending Video Approvals</h3>
+                  <p>Videos requested by your child that need your sign-off.</p>
+                </div>
+                <span class="count-pill" id="pendingCount">3 requests</span>
+              </div>
+              
+              <div class="card-body">
+                <div class="video-list" id="pendingVideoList">
+                  <!-- Video Cards populated dynamically -->
+                </div>
+                <div class="empty-state hidden" id="approvalsEmptyState">
+                  <i data-lucide="check-circle-2"></i>
+                  <h4>All Clean!</h4>
+                  <p>No pending approvals. Your child has no requested videos waiting.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Trusted Creators (Whitelist) -->
+            <section class="dashboard-card">
+              <div class="card-header">
+                <div class="header-text">
+                  <h3>Trusted Creators</h3>
+                  <p>Add creators to your whitelist. Your child can only view videos from these approved creators.</p>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                  <button class="btn btn-secondary btn-sm btn-icon" id="addCreatorBtn">
+                    <i data-lucide="plus"></i>
+                    <span>Add Creator Channel</span>
+                  </button>
+                  <button class="btn btn-secondary btn-sm btn-icon" id="addVideoMaterialBtn" style="background-color: var(--color-primary-light); color: var(--color-primary); border-color: rgba(99,102,241,0.15);">
+                    <i data-lucide="video"></i>
+                    <span>Add Video Material</span>
+                  </button>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="search-bar-container">
+                  <i data-lucide="search" class="search-icon"></i>
+                  <input type="text" placeholder="Search creators to add or filter whitelist..." class="search-input" id="creatorSearchInput">
+                </div>
+                <div class="creator-grid" id="trustedCreatorsGrid">
+                  <!-- Creator cards populated dynamically -->
+                </div>
+              </div>
+            </section>
+
+            <!-- Blocked Creators -->
+            <section class="dashboard-card">
+              <div class="card-header">
+                <div class="header-text">
+                  <h3>Blocked Creators</h3>
+                  <p>Creators that are strictly hidden from search and suggestions.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="blocked-list" id="blockedCreatorsList">
+                  <!-- Blocked cards populated dynamically -->
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Side Controls / Filters Column -->
+          <div class="grid-col-4">
+            <!-- Channel Approval Rules -->
+            <section class="dashboard-card rules-card">
+              <div class="card-header">
+                <div class="header-text">
+                  <h3>Approval Policy</h3>
+                  <p>Set rules for discoverability.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="approvalRule" value="only-approved" checked>
+                    <span class="custom-radio"></span>
+                    <div class="radio-text">
+                      <span class="option-title">Only Approved Whitelist</span>
+                      <span class="option-desc">Strict mode. Only whitelisted creators are visible.</span>
+                    </div>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="approvalRule" value="all-educational">
+                    <span class="custom-radio"></span>
+                    <div class="radio-text">
+                      <span class="option-title">Allow All Educational</span>
+                      <span class="option-desc">Auto-approve safe educational content.</span>
+                    </div>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="approvalRule" value="playlists-only">
+                    <span class="custom-radio"></span>
+                    <div class="radio-text">
+                      <span class="option-title">Parent Playlists Only</span>
+                      <span class="option-desc">Restrict view strictly to hand-curated playlists.</span>
+                    </div>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="approvalRule" value="manual-approval">
+                    <span class="custom-radio"></span>
+                    <div class="radio-text">
+                      <span class="option-title">Manual Creator Approval</span>
+                      <span class="option-desc">Every creator requires manual unlock before playing.</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </section>
+
+            <!-- Educational Content Filter -->
+            <section class="dashboard-card">
+              <div class="card-header">
+                <div class="header-text">
+                  <h3>Content Categories</h3>
+                  <p>Enable or disable video categories.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="toggle-list">
+                  <div class="toggle-item primary-toggle">
+                    <div class="toggle-text">
+                      <span class="toggle-title">Only Educational Videos</span>
+                      <span class="toggle-desc">Strictly filters non-educational content</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="toggleOnlyEdu" checked>
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+
+                  <div class="toggle-item primary-toggle">
+                    <div class="toggle-text">
+                      <span class="toggle-title">Hide Entertainment Videos</span>
+                      <span class="toggle-desc">Blocks vlogs, toys, gaming</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="toggleHideEntertain" checked>
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+                  
+                  <div class="divider">Allowed Categories</div>
+
+                  <div class="toggle-item">
+                    <div class="toggle-text">
+                      <span class="toggle-title"><span class="subject-dot math"></span>Mathematics</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="catMath" checked>
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+
+                  <div class="toggle-item">
+                    <div class="toggle-text">
+                      <span class="toggle-title"><span class="subject-dot science"></span>Science</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="catScience" checked>
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+
+                  <div class="toggle-item">
+                    <div class="toggle-text">
+                      <span class="toggle-title"><span class="subject-dot coding"></span>Coding & Tech</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="catCoding" checked>
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+
+                  <div class="toggle-item">
+                    <div class="toggle-text">
+                      <span class="toggle-title"><span class="subject-dot english"></span>English & Language</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="catEnglish" checked>
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+
+                  <div class="toggle-item">
+                    <div class="toggle-text">
+                      <span class="toggle-title"><span class="subject-dot arts"></span>Arts & Music</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="catArts" checked>
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+
+                  <div class="toggle-item">
+                    <div class="toggle-text">
+                      <span class="toggle-title"><span class="subject-dot history"></span>History</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="catHistory" checked>
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+
+                  <div class="toggle-item">
+                    <div class="toggle-text">
+                      <span class="toggle-title"><span class="subject-dot general"></span>General Knowledge</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="catGeneral" checked>
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Age Restrictions -->
+            <section class="dashboard-card">
+              <div class="card-header">
+                <div class="header-text">
+                  <h3>Age Restriction</h3>
+                  <p>Filter content matching specific groups.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="age-selector" id="ageSelectorContainer">
+                  <button class="age-btn" data-age="3-5">
+                    <span class="age-label">3–5</span>
+                    <span class="age-sub">Toddlers</span>
+                  </button>
+                  <button class="age-btn active" data-age="6-8">
+                    <span class="age-label">6–8</span>
+                    <span class="age-sub">Early Math</span>
+                  </button>
+                  <button class="age-btn" data-age="9-12">
+                    <span class="age-label">9–12</span>
+                    <span class="age-sub">Intermediate</span>
+                  </button>
+                  <button class="age-btn" data-age="13">
+                    <span class="age-label">13+</span>
+                    <span class="age-sub">Teens</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Keyword Blocking -->
+            <section class="dashboard-card">
+              <div class="card-header">
+                <div class="header-text">
+                  <h3>Blocked Keywords</h3>
+                  <p>Blocks videos with matching terms in titles or descriptions.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="keyword-input-wrapper">
+                  <input type="text" placeholder="Add keyword (Press Enter)..." class="keyword-input" id="keywordInput">
+                  <button class="keyword-add-btn" id="addKeywordBtn"><i data-lucide="plus"></i></button>
+                </div>
+                <div class="tags-container" id="keywordsContainer">
+                  <!-- Tags populated dynamically -->
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Action Footer -->
+        <footer class="controls-footer">
+          <div class="footer-left">
+            <button class="btn btn-secondary" id="resetFiltersBtn">Reset Filters</button>
+            <button class="btn btn-secondary" id="applyAllProfilesBtn">Apply to All Child Profiles</button>
+          </div>
+          <div class="footer-right">
+            <button class="btn btn-primary btn-large" id="saveChangesMainBtn">
+              <i data-lucide="check"></i>
+              <span>Save Changes</span>
+            </button>
+          </div>
+        </footer>
+      </div>
+
+      <!-- PANE: SCREEN TIME -->
+      <div id="pane-screen-time" class="tab-pane hidden">
+        <header class="content-header">
+          <div class="header-title">
+            <h2>Screen Time Rules</h2>
+            <p>Set up daily limits, sleep downtime, and school schedules for <strong class="child-name-insert">Leo</strong>.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-primary" id="saveScreenTimeBtn">
+              <i data-lucide="save"></i>
+              <span>Save Screen Time</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="content-grid">
+          <!-- Left Column: Daily limits slider & Downtime scheduler -->
+          <div class="grid-col-8">
+            <section class="dashboard-card">
+              <div class="card-header">
+                <div class="header-text">
+                  <h3>Daily Screen Time Limit</h3>
+                  <p>Set the maximum hours/minutes of screen usage allowed each day.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="slider-wrapper">
+                  <div class="slider-val-display"><span id="screenTimeSliderVal">60</span> minutes</div>
+                  <input type="range" min="15" max="240" step="15" value="60" class="time-range-slider" id="screenTimeSlider">
+                  <div class="slider-ticks">
+                    <span>15m</span>
+                    <span>1h</span>
+                    <span>1.5h</span>
+                    <span>2h</span>
+                    <span>3h</span>
+                    <span>4h</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="dashboard-card" style="margin-top: 24px;">
+              <div class="card-header">
+                <div class="header-text">
+                  <h3>Downtime Scheduler (Bedtime)</h3>
+                  <p>Block access to the app completely during bedtime hours.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="downtimeEnabled" checked>
+                  <span class="slider round"></span>
+                </label>
+              </div>
+              <div class="card-body">
+                <div class="schedule-inputs-row">
+                  <div class="time-input-group">
+                    <label>Starts at (Bedtime)</label>
+                    <input type="time" class="form-control" id="downtimeStart" value="20:00">
+                  </div>
+                  <div class="time-input-group">
+                    <label>Ends at (Wake up)</label>
+                    <input type="time" class="form-control" id="downtimeEnd" value="07:00">
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="dashboard-card" style="margin-top: 24px;">
+              <div class="card-header">
+                <div class="header-text">
+                  <h3>School Mode Lockout</h3>
+                  <p>Restrict the app or enforce educational rules during school hours.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="schoolModeEnabled" checked>
+                  <span class="slider round"></span>
+                </label>
+              </div>
+              <div class="card-body">
+                <div class="schedule-inputs-row">
+                  <div class="time-input-group">
+                    <label>School Starts</label>
+                    <input type="time" class="form-control" id="schoolStart" value="08:30">
+                  </div>
+                  <div class="time-input-group">
+                    <label>School Ends</label>
+                    <input type="time" class="form-control" id="schoolEnd" value="15:30">
+                  </div>
+                </div>
+                <div style="margin-top: 16px;">
+                  <label class="checkbox-option">
+                    <input type="checkbox" id="schoolStrictEdu" checked>
+                    <span>Only educational content allowed during school hours (otherwise block access)</span>
+                  </label>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column: Weekly Schedule -->
+          <div class="grid-col-4">
+            <section class="dashboard-card">
+              <div class="card-header">
+                <div class="header-text">
+                  <h3>Weekly Schedule Overview</h3>
+                  <p>Custom daily limits based on weekly schedules.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="weekly-list" id="weeklyScheduleList">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANE: ACTIVITY REPORTS -->
+      <div id="pane-activity-reports" class="tab-pane hidden">
+        <header class="content-header">
+          <div class="header-title">
+            <h2>Activity & History Reports</h2>
+            <p>Detailed reports and watch statistics for <strong class="child-name-insert">Leo</strong>.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary btn-icon" id="exportReportBtn">
+              <i data-lucide="download"></i>
+              <span>Export Report</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="content-grid">
+          <!-- Screen Time Trend Bar Chart -->
+          <div class="grid-col-8">
+            <section class="dashboard-card">
+              <div class="card-header">
+                <div class="header-text">
+                  <h3>Weekly Screen Time Usage (Minutes)</h3>
+                  <p>Compare screen time usage across this week.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-container">
+                  <div class="bar-chart" id="weeklyUsageChart">
+                    <!-- Bars populated dynamically -->
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Category breakdown progress card -->
+          <div class="grid-col-4">
+            <section class="dashboard-card">
+              <div class="card-header">
+                <div class="header-text">
+                  <h3>Subject Distribution</h3>
+                  <p>Screen time breakdown by learning subject.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="category-breakdown-list" id="categoryDistributionList">
+                  <!-- Category percentage rows -->
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <section class="dashboard-card" style="margin-top: 24px;">
+          <div class="card-header">
+            <div class="header-text">
+              <h3>Detailed Activity Log</h3>
+              <p>Filter through watch, search, and system history events.</p>
+            </div>
+            <div class="activity-filters" id="activityLogFilters">
+              <button class="btn btn-secondary btn-sm active" data-filter="all">All</button>
+              <button class="btn btn-secondary btn-sm" data-filter="video">Videos</button>
+              <button class="btn btn-secondary btn-sm" data-filter="search">Searches</button>
+              <button class="btn btn-secondary btn-sm" data-filter="block">Blocks</button>
+            </div>
+          </div>
+          <div class="card-body" style="padding: 0;">
+            <div class="table-responsive">
+              <table class="activity-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Activity Type</th>
+                    <th>Details</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="detailedActivityLogBody">
+                  <!-- Rows populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- PANE: SETTINGS -->
+      <div id="pane-settings" class="tab-pane hidden">
+        <header class="content-header">
+          <div class="header-title">
+            <h2>Parent Portal Settings</h2>
+            <p>Configure general preferences, parental PIN, and alert notifications.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-primary" id="saveGeneralSettingsBtn">
+              <i data-lucide="save"></i>
+              <span>Save Settings</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="content-grid">
+          <div class="grid-col-8">
+            <section class="dashboard-card">
+              <div class="card-header">
+                <div class="header-text">
+                  <h3>Security & Child Portal PIN</h3>
+                  <p>Set and update the 4-digit security PIN for child portal login.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="pin-entry-row" style="align-items: flex-start;">
+                  <div class="form-group" style="width: 220px;">
+                    <label style="font-weight: 700;">Child Portal 4-Digit PIN</label>
+                    <div style="position: relative;">
+                      <input type="password" class="form-control" id="parentPinInput" value="1234" maxlength="4" placeholder="••••" style="letter-spacing: 0.6em; text-align: center; font-size: 20px; font-weight: 800; font-family: monospace;">
+                      <button type="button" onclick="const p=document.getElementById('parentPinInput'); p.type = p.type==='password'?'text':'password';" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--color-text-muted);">
+                        <i data-lucide="eye" style="width: 16px; height: 16px;"></i>
+                      </button>
+                    </div>
+                    <small style="color: var(--color-text-muted); font-size: 11px; margin-top: 4px; display: block;">Children enter this 4-digit PIN to log into Child Hub.</small>
+                  </div>
+                  <div style="flex: 1; margin-left: 20px; display: flex; flex-direction: column; justify-content: flex-start; gap: 12px;">
+                    <button type="button" class="btn btn-primary" id="updateChildPinBtn" style="width: fit-content; padding: 8px 18px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;">
+                      <i data-lucide="key-round"></i>
+                      <span>Save New PIN</span>
+                    </button>
+                    <div style="margin-top: 4px;">
+                      <label class="checkbox-option">
+                        <input type="checkbox" id="pinLockoutOnPreview" checked>
+                        <span>Require PIN when closing Child View Preview</span>
+                      </label>
+                      <label class="checkbox-option" style="margin-top: 8px;">
+                        <input type="checkbox" id="pinLockoutOnStartup">
+                        <span>Require PIN upon loading portal</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="dashboard-card" style="margin-top: 24px; border: 1.5px solid #8B5CF6;">
+              <div class="card-header" style="background: #F5F3FF;">
+                <div class="header-text">
+                  <h3 style="color: #6D28D9; display: flex; align-items: center; gap: 8px;">
+                    <i data-lucide="bot" style="color: #8B5CF6;"></i>
+                    <span>OpenAI ChatGPT API Integration</span>
+                  </h3>
+                  <p>Provide your OpenAI API key for full multi-turn ChatGPT learning conversations.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label for="parentOpenAiApiKey" style="font-weight: 700; font-size: 13px;">OpenAI Secret API Key</label>
+                  <div style="display: flex; gap: 8px;">
+                    <input type="password" id="parentOpenAiApiKey" class="form-control" placeholder="sk-proj-••••••••••••••••••••••••" style="font-family: monospace;">
+                    <button type="button" class="btn btn-primary" id="saveOpenAiSettingsBtn" style="background: #8B5CF6; border-color: #8B5CF6; font-weight: 700; flex-shrink: 0;">Save API Key</button>
+                  </div>
+                  <small style="color: var(--color-text-muted); font-size: 11px; margin-top: 6px; display: block;">
+                    🔑 Your key is stored locally in your app. Learn more at <a href="https://platform.openai.com/api-keys" target="_blank" style="color: #8B5CF6; font-weight: 700;">platform.openai.com</a>
+                  </small>
+                </div>
+              </div>
+            </section>
+
+            <section class="dashboard-card" style="margin-top: 24px;">
+              <div class="card-header">
+                <div class="header-text">
+                  <h3>Email & Push Notifications</h3>
+                  <p>Set up notifications for real-time monitoring.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="toggle-list">
+                  <div class="toggle-item">
+                    <div class="toggle-text">
+                      <span class="toggle-title">Instant Request Alerts</span>
+                      <span class="toggle-desc">Notify when a child requests a video approval.</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="notifyRequest" checked>
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+
+                  <div class="toggle-item">
+                    <div class="toggle-text">
+                      <span class="toggle-title">Content Blocked Alerts</span>
+                      <span class="toggle-desc">Receive notifications when a blocked search/creator is requested.</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="notifyBlocked" checked>
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+
+                  <div class="toggle-item">
+                    <div class="toggle-text">
+                      <span class="toggle-title">Daily Activity Email Summaries</span>
+                      <span class="toggle-desc">Get a summary email of screen time usage every night.</span>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="notifySummaryEmail" checked>
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="grid-col-4">
+            <section class="dashboard-card">
+              <div class="card-header">
+                <div class="header-text">
+                  <h3>Emergency Remote Controls</h3>
+                  <p>Apply temporary global overrides.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div style="display: flex; flex-direction: column; gap: 14px;">
+                  <button class="btn btn-secondary btn-icon" id="emergencyAdd15Btn" style="width: 100%;">
+                    <i data-lucide="plus"></i>
+                    <span>Add 15 Mins Extra Time</span>
+                  </button>
+                  <button class="btn btn-danger-light btn-icon" id="emergencyBlockAllBtn" style="width: 100%;">
+                    <i data-lucide="lock"></i>
+                    <span>Lock All Devices Immediately</span>
+                  </button>
+                  <button class="btn btn-success-light btn-icon" id="emergencyUnlockAllBtn" style="width: 100%;">
+                    <i data-lucide="unlock"></i>
+                    <span>Lift All Restrictions Temporarily</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANE: APPROVED APPS & TASKS -->
+      <div id="pane-apps-tasks" class="tab-pane hidden">
+        <header class="content-header">
+          <div class="header-title">
+            <h2>Approved Web Apps & Learning Tasks</h2>
+            <p>Manage allowed external web apps, websites, daily tasks & star awards for <strong class="child-name-insert">Leo</strong>.</p>
+          </div>
+          <div class="header-actions">
+            <!-- Button with Globe Icon to add URL/Web App -->
+            <button class="btn btn-primary btn-icon" id="openAddAppModalBtn" style="background: linear-gradient(135deg, #10B981, #059669); border: none; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);">
+              <i data-lucide="globe"></i>
+              <span>Add Web App / Link</span>
+            </button>
+            <button class="btn btn-secondary btn-icon" id="openAddTaskModalBtn">
+              <i data-lucide="check-square"></i>
+              <span>Add Task / Exercise</span>
+            </button>
+            <button class="btn btn-secondary btn-icon" id="openAddRewardModalBtn">
+              <i data-lucide="gift"></i>
+              <span>Add Reward</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Approved Web Apps & Links Section -->
+        <section class="dashboard-card" style="margin-bottom: 24px;">
+          <div class="card-header">
+            <div class="header-text">
+              <h3><i data-lucide="globe" style="color: var(--color-primary); vertical-align: middle; margin-right: 6px;"></i> Allowed Web Applications & Web Links</h3>
+              <p>Urls added here can be launched directly inside the child portal with one click.</p>
+            </div>
+            <button class="btn btn-primary btn-sm btn-icon" id="openAddAppModalBtn2">
+              <i data-lucide="globe"></i>
+              <span>Add Link</span>
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="apps-grid" id="parentApprovedAppsGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Tasks & Exercises Manager -->
+        <div class="content-grid">
+          <div class="grid-col-8">
+            <section class="dashboard-card">
+              <div class="card-header">
+                <div class="header-text">
+                  <h3><i data-lucide="award" style="color: #F59E0B; vertical-align: middle; margin-right: 6px;"></i> Assigned Tasks & Learning Exercises</h3>
+                  <p>Children earn Stars & Badges upon completing these tasks.</p>
+                </div>
+                <button class="btn btn-secondary btn-sm btn-icon" id="openAddTaskModalBtn2">
+                  <i data-lucide="plus"></i>
+                  <span>New Task</span>
+                </button>
+              </div>
+              <div class="card-body">
+                <div id="parentTaskList" style="display: flex; flex-direction: column; gap: 12px;">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="grid-col-4">
+            <section class="dashboard-card">
+              <div class="card-header">
+                <div class="header-text">
+                  <h3><i data-lucide="gift" style="color: #EC4899; vertical-align: middle; margin-right: 6px;"></i> Star Rewards Shop</h3>
+                  <p>Redeemable real-world or extra screen time rewards.</p>
+                </div>
+                <button class="btn btn-secondary btn-sm btn-icon" id="openAddRewardModalBtn2">
+                  <i data-lucide="plus"></i>
+                  <span>New Reward</span>
+                </button>
+              </div>
+              <div class="card-body">
+                <div id="parentRewardList" style="display: flex; flex-direction: column; gap: 10px;">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANE: TWO-WAY MESSAGING -->
+      <div id="pane-messaging" class="tab-pane hidden">
+        <header class="content-header">
+          <div class="header-title">
+            <h2>Parent-Child Two-Way Communication</h2>
+            <p>Real-time inter-process messaging, task feedback & instant responses for <strong class="child-name-insert">Leo</strong>.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary btn-sm" id="parentQuickGrant15Btn">
+              <i data-lucide="clock"></i>
+              <span>Quick Grant +15m</span>
+            </button>
+            <button class="btn btn-primary btn-sm" id="parentQuickAwardStarBtn">
+              <i data-lucide="star"></i>
+              <span>Send +50 Stars</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="content-grid">
+          <div class="grid-col-8">
+            <section class="dashboard-card" style="display: flex; flex-direction: column; height: 520px;">
+              <div class="card-header" style="padding: 14px 20px; border-bottom: 1px solid var(--color-border); background: #F8FAFC;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--color-primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;" id="chatChildAvatar">L</div>
+                  <div>
+                    <h4 style="font-size: 15px; font-weight: 700; color: var(--color-text-title);" id="chatChildName">Chat with Leo</h4>
+                    <span style="font-size: 11px; color: var(--color-success); font-weight: 600;">● Live Inter-Process Channel Active</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body" id="parentChatMessagesBox" style="flex: 1; overflow-y: auto; padding: 16px; background: #F1F5F9; display: flex; flex-direction: column; gap: 12px;">
+                <!-- Live Chat Messages -->
+              </div>
+              <div style="padding: 12px 16px; background: white; border-top: 1px solid var(--color-border); display: flex; gap: 10px; align-items: center;">
+                <input type="text" id="parentChatInput" placeholder="Type a message or note to your child..." class="form-control" style="flex: 1;" onkeydown="if(event.key==='Enter') window.sendParentMessage();">
+                <button type="button" class="btn btn-primary" onclick="window.sendParentMessage();" style="padding: 10px 20px; font-weight: 700;">
+                  <i data-lucide="send"></i>
+                  <span>Send</span>
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <div class="grid-col-4">
+            <section class="dashboard-card">
+              <div class="card-header">
+                <div class="header-text">
+                  <h3>Quick Parent Actions</h3>
+                  <p>Send instant remote updates or praises.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                  <button class="btn btn-secondary" onclick="window.sendParentQuickNote('Great job on your studies today! Proud of you! 🌟');" style="text-align: left; font-size: 12px; justify-content: flex-start;">
+                    💬 "Great job on your studies today!"
+                  </button>
+                  <button class="btn btn-secondary" onclick="window.sendParentQuickNote('Please take a 5-minute stretch break! 🏃');" style="text-align: left; font-size: 12px; justify-content: flex-start;">
+                    🏃 "Take a 5-minute stretch break!"
+                  </button>
+                  <button class="btn btn-secondary" onclick="window.sendParentQuickNote('Remember to complete your daily Math exercise! ✏️');" style="text-align: left; font-size: 12px; justify-content: flex-start;">
+                    ✏️ "Complete your daily Math exercise!"
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- SUCCESS NOTIFICATION TOAST -->
+  <div class="toast-notification hidden" id="successToast">
+    <div class="toast-content">
+      <div class="toast-icon">
+        <i data-lucide="party-popper"></i>
+      </div>
+      <div class="toast-message">
+        <h5>Preferences Saved!</h5>
+        <p>Your preferences have been successfully updated.</p>
+      </div>
+      <button class="toast-close" id="toastCloseBtn">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- VIDEO PREVIEW MODAL -->
+  <div class="modal-overlay hidden" id="previewModal">
+    <div class="modal-box video-modal">
+      <div class="modal-header">
+        <h4 id="previewVideoTitle">Previewing Video</h4>
+        <button class="modal-close" id="closePreviewBtn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="video-player-container" id="parentPreviewPlayerContainer">
+          <div class="mock-player">
+            <i data-lucide="play" class="mock-play-btn"></i>
+            <div class="mock-controls">
+              <i data-lucide="play" class="control-icon"></i>
+              <div class="mock-timeline">
+                <div class="timeline-fill"></div>
+              </div>
+              <i data-lucide="volume-2" class="control-icon"></i>
+              <i data-lucide="maximize" class="control-icon"></i>
+            </div>
+          </div>
+        </div>
+        <div class="video-details-section">
+          <div class="details-top">
+            <span class="video-meta-tag category" id="previewVideoCategory">Mathematics</span>
+            <span class="video-meta-tag age" id="previewVideoAge">6-8 Years</span>
+            <span class="video-meta-tag duration" id="previewVideoDuration">12:34</span>
+          </div>
+          <div class="creator-meta">
+            <img id="previewVideoCreatorAvatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=science" alt="Creator">
+            <div>
+              <h5 id="previewVideoCreator">Creator Name</h5>
+              <p>Approved Educational Contributor</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-icon" id="previewBlockBtn">
+          <i data-lucide="ban"></i>
+          <span>Block Creator</span>
+        </button>
+        <button class="btn btn-primary btn-icon" id="previewApproveBtn">
+          <i data-lucide="check"></i>
+          <span>Approve Video</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD CREATOR MODAL -->
+  <div class="modal-overlay hidden" id="addCreatorModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h4>Add Trusted Creator</h4>
+        <button class="modal-close" id="closeAddCreatorBtn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Creator Name</label>
+          <input type="text" placeholder="e.g. Science Kid, Numberphile" class="form-control" id="newCreatorName">
+        </div>
+        <div class="form-group">
+          <label>Educational Category</label>
+          <select class="form-control" id="newCreatorCategory">
+            <option value="Mathematics">Mathematics</option>
+            <option value="Science">Science</option>
+            <option value="Coding & Tech">Coding & Tech</option>
+            <option value="English & Language">English & Language</option>
+            <option value="Arts & Music">Arts & Music</option>
+            <option value="History">History</option>
+            <option value="General Knowledge">General Knowledge</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>YouTube Channel Link (Optional)</label>
+          <input type="text" placeholder="e.g. https://www.youtube.com/@numberphile" class="form-control" id="newCreatorChannelUrl">
+        </div>
+        <div class="form-group">
+          <label>Number of Videos Whitelisted</label>
+          <input type="number" value="12" class="form-control" id="newCreatorVideos">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelAddCreatorBtn">Cancel</button>
+        <button class="btn btn-primary" id="saveNewCreatorBtn">Add to Whitelist</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD VIDEO MATERIAL MODAL -->
+  <div class="modal-overlay hidden" id="addVideoModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h4>Add Custom Video Material</h4>
+        <button class="modal-close" id="closeAddVideoBtn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Video Title</label>
+          <input type="text" placeholder="e.g. Introduction to Physics" class="form-control" id="newVideoTitle" required>
+        </div>
+        <div class="form-group">
+          <label>YouTube Video Link</label>
+          <input type="text" placeholder="e.g. https://www.youtube.com/watch?v=kqtD5dpnC-U" class="form-control" id="newVideoUrl" required>
+        </div>
+        <div class="form-group">
+          <label>Creator / Channel Name</label>
+          <input type="text" placeholder="e.g. CrashCourse" class="form-control" id="newVideoCreator" required>
+        </div>
+        <div class="form-group">
+          <label>YouTube Channel Link (Optional)</label>
+          <input type="text" placeholder="e.g. https://www.youtube.com/@crashcourse" class="form-control" id="newVideoChannelUrl">
+        </div>
+        <div class="form-group" style="display: flex; gap: 12px;">
+          <div style="flex: 1;">
+            <label>Category</label>
+            <select class="form-control" id="newVideoCategory">
+              <option value="Mathematics">Mathematics</option>
+              <option value="Science" selected>Science</option>
+              <option value="Coding & Tech">Coding & Tech</option>
+              <option value="English & Language">English & Language</option>
+              <option value="Arts & Music">Arts & Music</option>
+              <option value="History">History</option>
+              <option value="General Knowledge">General Knowledge</option>
+            </select>
+          </div>
+          <div style="flex: 1;">
+            <label>Age Group</label>
+            <select class="form-control" id="newVideoAgeGroup">
+              <option value="3-5">3–5 (Toddlers)</option>
+              <option value="6-8" selected>6–8 (Early Elementary)</option>
+              <option value="9-12">9–12 (Intermediate)</option>
+              <option value="13+">13+ (Teens)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Video Duration (MM:SS)</label>
+          <input type="text" placeholder="e.g. 10:15" class="form-control" id="newVideoDuration" value="05:00">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelAddVideoBtn">Cancel</button>
+        <button class="btn btn-primary" id="saveNewVideoBtn">Add Video Material</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHILD VIEW PREVIEW MODAL -->
+  <div class="modal-overlay hidden" id="childViewModal">
+    <div class="modal-box child-view-modal">
+      <div class="modal-header">
+        <h4>Learnhub <span></span></h4>
+        <button class="modal-close" id="closeChildPreviewBtn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" style="padding: 16px;">
+        <p class="child-view-desc">Below is a live preview of how the educational catalog looks for your child based on active rules.</p>
+        
+        <div class="child-app-frame">
+          <header class="child-app-header">
+            <div class="logo">Learnhub</div>
+            <div class="search-bar">
+              <i data-lucide="search"></i>
+              <input type="text" id="childPreviewSearchInput" placeholder="Search for Science, Math..." style="border:none; outline:none; font-size:11px; width:100%; background:transparent;">
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span id="childTimeCountdown" style="font-size: 11px; font-weight: 700; color: #D9383A; background: white; padding: 4px 10px; border-radius: 12px; border: 1.5px solid #FFCAD4;">60m left</span>
+              <div class="avatar" id="childPreviewAvatar">L</div>
+              <button class="btn btn-secondary btn-sm" id="childSignOutBtn" style="padding: 4px 8px; font-size: 10px; height: 32px; display: none;"><i data-lucide="log-out" style="width: 12px; height: 12px;"></i> Sign Out</button>
+            </div>
+          </header>
+          
+          <!-- Child App Navigation Menu Bar -->
+          <nav class="child-app-navbar" style="display: flex; align-items: center; justify-content: space-between; background: #ECFDF5; padding: 6px 16px; border-bottom: 1.5px solid var(--color-border); gap: 8px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;" id="childNavTabsContainer">
+              <button class="child-nav-btn active" id="childNavHomeBtn" onclick="switchChildViewTab('home')" style="display: flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; border: none; background: var(--color-primary); color: white; cursor: pointer; transition: all 0.2s;">
+                <i data-lucide="play-circle" style="width: 14px; height: 14px;"></i>
+                <span>Videos</span>
+              </button>
+              <button class="child-nav-btn" id="childNavAppsBtn" onclick="switchChildViewTab('apps')" style="display: flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; border: 1px solid var(--color-border); background: white; color: var(--color-text-title); cursor: pointer; transition: all 0.2s;">
+                <i data-lucide="globe" style="width: 14px; height: 14px; color: #10B981;"></i>
+                <span>Web Apps</span>
+              </button>
+              <button class="child-nav-btn" id="childNavTasksBtn" onclick="switchChildViewTab('tasks')" style="display: flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; border: 1px solid var(--color-border); background: white; color: var(--color-text-title); cursor: pointer; transition: all 0.2s;">
+                <i data-lucide="check-square" style="width: 14px; height: 14px; color: #3B82F6;"></i>
+                <span>Tasks & Exercises</span>
+              </button>
+              <button class="child-nav-btn" id="childNavAwardsBtn" onclick="switchChildViewTab('awards')" style="display: flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; border: 1px solid var(--color-border); background: white; color: var(--color-text-title); cursor: pointer; transition: all 0.2s;">
+                <i data-lucide="award" style="width: 14px; height: 14px; color: #F59E0B;"></i>
+                <span>Awards & Stars</span>
+              </button>
+              <button class="child-nav-btn" id="childNavChatBtn" onclick="switchChildViewTab('chat')" style="display: flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; border: 1px solid var(--color-border); background: white; color: var(--color-text-title); cursor: pointer; transition: all 0.2s;">
+                <i data-lucide="message-square" style="width: 14px; height: 14px; color: #EC4899;"></i>
+                <span>Chat Parent</span>
+              </button>
+              <button class="child-nav-btn" id="childNavAiTutorBtn" onclick="switchChildViewTab('ai-tutor')" style="display: flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; border: 1px solid var(--color-border); background: white; color: var(--color-text-title); cursor: pointer; transition: all 0.2s;">
+                <i data-lucide="bot" style="width: 14px; height: 14px; color: #8B5CF6;"></i>
+                <span>AI Tutor 🤖</span>
+              </button>
+              <button class="child-nav-btn" id="childNavSettingsBtn" onclick="switchChildViewTab('settings')" style="display: flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; border: 1px solid var(--color-border); background: white; color: var(--color-text-title); cursor: pointer; transition: all 0.2s;">
+                <i data-lucide="settings" style="width: 14px; height: 14px;"></i>
+                <span>Profile</span>
+              </button>
+            </div>
+            <button class="btn btn-secondary btn-sm logout-trigger" id="childSignOutBtn" onclick="handleLogOut();" style="padding: 4px 10px; font-size: 11px; height: 30px; display: inline-flex; align-items: center; gap: 6px; color: var(--color-danger); border-color: rgba(239, 68, 68, 0.2); background: white;">
+              <i data-lucide="log-out" style="width: 13px; height: 13px;"></i>
+              <span>Sign Out</span>
+            </button>
+          </nav>
+          
+          <!-- Child App Body: Video Catalog -->
+          <div class="child-app-body" id="childPreviewCatalogBody">
+            <div class="filters-scroll" id="childPreviewFilterScroll">
+              <span class="filter-pill active" data-cat="all">All Videos</span>
+              <span class="filter-pill" id="childPreviewCat1" data-cat="Science">Science</span>
+              <span class="filter-pill" id="childPreviewCat2" data-cat="Mathematics">Mathematics</span>
+            </div>
+            
+            <h5 class="section-title">Recommended Videos</h5>
+            <div class="child-video-grid" id="childPreviewGrid">
+              <!-- Dynamically populated safe videos -->
+            </div>
+          </div>
+
+          <!-- Child App Body: Video Player View -->
+          <div class="child-app-body hidden" id="childPreviewPlayerView" style="background:#000; color:#fff; display:flex; flex-direction:column; padding:0;">
+            <div style="background:#1E293B; padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div style="display:flex; align-items:center; gap:8px; overflow:hidden; flex:1;">
+                <button class="btn btn-secondary btn-sm btn-icon" id="childPreviewPlayerBackBtn" style="padding:4px 8px; font-size:11px; background:#475569; color:#fff; border:none; flex-shrink:0;">
+                  <i data-lucide="arrow-left" style="width:14px; height:14px;"></i> <span>Back</span>
+                </button>
+                <span style="font-size:11px; font-weight:600; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; color:#fff;" id="childPreviewPlayerTitle">Video Name</span>
+              </div>
+              <div id="childPlayerExternalLinks" style="display:flex; gap:10px; flex-shrink:0;">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+            <div id="childPreviewPlayerContainer" style="flex:1; display:flex; align-items:center; justify-content:center; background:#111; position:relative;">
+              <i data-lucide="play" style="width:48px; height:48px; color:rgba(255,255,255,0.8); cursor:pointer;" id="childPreviewPlayerPlayBtn"></i>
+              <div style="position:absolute; bottom:12px; left:16px; right:16px; display:flex; align-items:center; gap:10px;">
+                <span style="font-size:10px; color:#fff;" id="childPreviewPlayerTimer">00:00</span>
+                <div style="flex:1; height:4px; background:rgba(255,255,255,0.3); border-radius:2px; position:relative;">
+                  <div style="width:0%; height:100%; background:#3B82F6; border-radius:2px;" id="childPreviewPlayerProgress"></div>
+                </div>
+                <span style="font-size:10px; color:#fff;" id="childPreviewPlayerDuration">08:15</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Child App Body: Content Blocked View -->
+          <div class="child-app-body hidden" id="childPreviewBlockedView" style="background:#FFF5F5; display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 40px 20px; text-align:center;">
+            <div style="font-size: 48px; margin-bottom: 12px;">🚫</div>
+            <h5 style="font-family: var(--font-display); font-size: 16px; font-weight: 700; color: #D9383A; margin-bottom: 8px;">Content Blocked</h5>
+            <p style="font-size: 12px; color: #64748B; max-width: 280px; line-height: 1.4; margin-bottom: 16px;">This content is locked by parent settings. Ask your parent for approval!</p>
+            <button class="btn btn-primary btn-sm" id="childPreviewRequestUnlockBtn">
+              <i data-lucide="send"></i>
+              <span>Request Approval</span>
+            </button>
+          </div>
+
+          <!-- Child App Body: Settings & Rules View -->
+          <div class="child-app-body hidden" id="childPreviewSettingsView" style="padding: 20px; background: #F8FAFC; overflow-y: auto;">
+            <h5 style="font-family: var(--font-display); font-size: 16px; font-weight: 800; color: var(--color-text-title); margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+              <i data-lucide="shield-check" style="color: var(--color-primary);"></i>
+              <span>Student Account Overview & Rules</span>
+            </h5>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 20px;">
+              <div style="background: white; border: 1px solid var(--color-border); border-radius: 12px; padding: 14px; box-shadow: var(--shadow-sm);">
+                <span style="font-size: 10px; font-weight: 700; color: var(--color-text-muted); text-transform: uppercase;">Student Profile</span>
+                <h4 id="childSettingsNameVal" style="font-size: 15px; font-weight: 800; color: var(--color-text-title); margin-top: 4px;">Leo</h4>
+              </div>
+              <div style="background: white; border: 1px solid var(--color-border); border-radius: 12px; padding: 14px; box-shadow: var(--shadow-sm);">
+                <span style="font-size: 10px; font-weight: 700; color: var(--color-text-muted); text-transform: uppercase;">Daily Limit</span>
+                <h4 id="childSettingsLimitVal" style="font-size: 15px; font-weight: 800; color: var(--color-primary); margin-top: 4px;">60 Mins</h4>
+              </div>
+              <div style="background: #ECFDF5; border: 1.5px solid #A7F3D0; border-radius: 12px; padding: 14px; box-shadow: var(--shadow-sm);">
+                <span style="font-size: 10px; font-weight: 700; color: #047857; text-transform: uppercase;">Time Used</span>
+                <h4 id="childSettingsUsedVal" style="font-size: 15px; font-weight: 800; color: #065F46; margin-top: 4px;">0m 0s</h4>
+              </div>
+              <div style="background: #FFF1F2; border: 1.5px solid #FFCAD4; border-radius: 12px; padding: 14px; box-shadow: var(--shadow-sm);">
+                <span style="font-size: 10px; font-weight: 700; color: #E11D48; text-transform: uppercase;">Time Remaining</span>
+                <h4 id="childSettingsRemainingVal" style="font-size: 15px; font-weight: 800; color: #BE123C; margin-top: 4px;">60m 0s</h4>
+              </div>
+            </div>
+
+            <div style="background: white; border: 1px solid var(--color-border); border-radius: 12px; padding: 16px; margin-bottom: 20px; box-shadow: var(--shadow-sm);">
+              <h6 style="font-size: 13px; font-weight: 700; color: var(--color-text-title); margin-bottom: 8px;">Parent Restrictions Active</h6>
+              <ul style="font-size: 12px; color: var(--color-text-body); padding-left: 20px; line-height: 1.6;">
+                <li>Search keywords are filtered according to parental safety rules.</li>
+                <li>Only educational channels approved by your parent are accessible.</li>
+                <li>Screen time is monitored in real-time and will automatically lock upon reaching daily limits.</li>
+              </ul>
+            </div>
+
+            <div style="text-align: center; margin-top: 10px;">
+              <button class="btn btn-danger btn-sm logout-trigger" onclick="handleLogOut();" style="padding: 10px 24px; font-size: 13px; font-weight: 700; border-radius: 20px;">
+                <i data-lucide="log-out" style="width: 14px; height: 14px;"></i>
+                <span>Logout From Account</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Child App Body: Approved Web Apps & Links View -->
+          <div class="child-app-body hidden" id="childPreviewAppsBody" style="padding: 20px; background: #F8FAFC; overflow-y: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <h5 style="font-family: var(--font-display); font-size: 16px; font-weight: 800; color: var(--color-text-title); display: flex; align-items: center; gap: 8px;">
+                <i data-lucide="globe" style="color: #10B981;"></i>
+                <span>Approved Web Apps & Links</span>
+              </h5>
+              <span style="font-size: 11px; background: #ECFDF5; color: #059669; padding: 4px 10px; border-radius: 12px; font-weight: 700; border: 1px solid #A7F3D0;">1-Click Launch</span>
+            </div>
+            <div id="childApprovedAppsGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px;">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Child App Body: Tasks & Exercises View -->
+          <div class="child-app-body hidden" id="childPreviewTasksBody" style="padding: 20px; background: #F8FAFC; overflow-y: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <h5 style="font-family: var(--font-display); font-size: 16px; font-weight: 800; color: var(--color-text-title); display: flex; align-items: center; gap: 8px;">
+                <i data-lucide="check-square" style="color: #3B82F6;"></i>
+                <span>Assigned Tasks & Daily Exercises</span>
+              </h5>
+              <span style="font-size: 11px; background: #EFF6FF; color: #2563EB; padding: 4px 10px; border-radius: 12px; font-weight: 700; border: 1px solid #BFDBFE;" id="childTasksCountPill">3 Active Tasks</span>
+            </div>
+            <div id="childTaskList" style="display: flex; flex-direction: column; gap: 12px;">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Child App Body: Awards & Badges View -->
+          <div class="child-app-body hidden" id="childPreviewAwardsBody" style="padding: 20px; background: #F8FAFC; overflow-y: auto;">
+            <!-- Stars Banner -->
+            <div style="background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%); border: 2px solid #F59E0B; border-radius: 16px; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);">
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <div style="font-size: 38px;">⭐</div>
+                <div>
+                  <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #92400E; letter-spacing: 0.5px;">My Earned Stars</span>
+                  <h3 id="childStarsCountDisplay" style="font-size: 28px; font-weight: 800; color: #78350F; margin: 0;">150 Stars</h3>
+                </div>
+              </div>
+              <div style="font-size: 12px; color: #92400E; font-weight: 600; text-align: right; max-width: 180px;">
+                Complete tasks & exercises to earn more stars!
+              </div>
+            </div>
+
+            <!-- Badges & Medals Showcase -->
+            <h5 style="font-size: 14px; font-weight: 800; color: var(--color-text-title); margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
+              <i data-lucide="award" style="color: #F59E0B;"></i>
+              <span>Unlocked Badges & Achievements</span>
+            </h5>
+            <div id="childBadgesGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px;">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Rewards Shop -->
+            <h5 style="font-size: 14px; font-weight: 800; color: var(--color-text-title); margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
+              <i data-lucide="gift" style="color: #EC4899;"></i>
+              <span>Star Rewards Shop</span>
+            </h5>
+            <div id="childRewardsShopGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px;">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Child App Body: Chat Parent View -->
+          <div class="child-app-body hidden" id="childPreviewChatBody" style="padding: 0; background: #F1F5F9; display: flex; flex-direction: column; height: 100%;">
+            <div style="background: white; padding: 12px 18px; border-bottom: 1px solid var(--color-border); display: flex; align-items: center; justify-content: space-between;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <i data-lucide="message-square" style="color: var(--color-primary);"></i>
+                <span style="font-size: 13px; font-weight: 700; color: var(--color-text-title);">Two-Way Chat with Parent</span>
+              </div>
+              <span style="font-size: 10px; color: var(--color-success); font-weight: 700; background: #ECFDF5; padding: 3px 8px; border-radius: 10px;">IPC Connected</span>
+            </div>
+            <div id="childChatMessagesBox" style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+              <!-- Chat messages -->
+            </div>
+            <div style="padding: 12px; background: white; border-top: 1px solid var(--color-border); display: flex; gap: 8px;">
+              <input type="text" id="childChatInput" placeholder="Send a message or request to your parent..." class="form-control" style="font-size: 12px;" onkeydown="if(event.key==='Enter') window.sendChildMessage();">
+              <button type="button" class="btn btn-primary btn-sm" onclick="window.sendChildMessage();" style="padding: 8px 16px; font-weight: 700;">
+                <i data-lucide="send" style="width: 14px; height: 14px;"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Child App Body: Full ChatGPT App View -->
+          <div class="child-app-body hidden" id="childPreviewAiTutorBody" style="padding: 0; background: #343541; display: flex; flex-direction: column; height: 100%; color: #ECECF1; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+            <!-- ChatGPT Header Bar -->
+            <div style="background: #202123; border-bottom: 1px solid #4D4D4F; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="width: 32px; height: 32px; border-radius: 8px; background: #10A37F; color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px;">
+                  <i data-lucide="bot"></i>
+                </div>
+                <div>
+                  <div style="display: flex; align-items: center; gap: 6px;">
+                    <h4 style="font-size: 14px; font-weight: 700; color: white; margin: 0;">ChatGPT</h4>
+                    <span style="font-size: 10px; background: #10A37F; color: white; padding: 2px 6px; border-radius: 6px; font-weight: 700;" id="chatGptModelBadge">GPT-3.5 / 4o</span>
+                  </div>
+                  <span style="font-size: 10px; color: #9B9B9B;" id="chatGptKeyStatus">OpenAI API Connected</span>
+                </div>
+              </div>
+
+              <!-- Controls -->
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <!-- Persona Select -->
+                <select id="chatGptPersonaSelect" style="background: #343541; color: white; border: 1px solid #565869; border-radius: 8px; padding: 4px 8px; font-size: 11px; outline: none; cursor: pointer;" onchange="window.setChatGptPersona(this.value);">
+                  <option value="sparky" selected>🎓 Sparky Kid Tutor</option>
+                  <option value="science">🔬 Professor Science</option>
+                  <option value="coder">💻 CodeCraft Coach</option>
+                  <option value="story">📚 Storyteller</option>
+                </select>
+
+                <button type="button" class="btn btn-secondary btn-sm" onclick="window.clearChatGptHistory();" style="padding: 4px 10px; font-size: 11px; background: #40414F; color: white; border: 1px solid #565869; border-radius: 8px; display: flex; align-items: center; gap: 4px;" title="New Chat">
+                  <i data-lucide="plus" style="width: 12px; height: 12px;"></i> New Chat
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick Suggestion Pills -->
+            <div style="padding: 8px 12px; background: #2A2B32; border-bottom: 1px solid #4D4D4F; display: flex; gap: 6px; overflow-x: auto; white-space: nowrap;">
+              <button type="button" onclick="window.sendAiTutorPrompt('Explain gravity like I am 8 years old');" style="background: #343541; border: 1px solid #565869; color: #D1D5DB; font-size: 11px; padding: 4px 10px; border-radius: 12px; cursor: pointer;">🌌 Explain Gravity</button>
+              <button type="button" onclick="window.sendAiTutorPrompt('Write a python code for a simple math quiz');" style="background: #343541; border: 1px solid #565869; color: #D1D5DB; font-size: 11px; padding: 4px 10px; border-radius: 12px; cursor: pointer;">💻 Python Quiz Code</button>
+              <button type="button" onclick="window.sendAiTutorPrompt('How do volcanoes erupt?');" style="background: #343541; border: 1px solid #565869; color: #D1D5DB; font-size: 11px; padding: 4px 10px; border-radius: 12px; cursor: pointer;">🌋 Volcano Science</button>
+              <button type="button" onclick="window.sendAiTutorPrompt('Give me 3 fun riddle math puzzles');" style="background: #343541; border: 1px solid #565869; color: #D1D5DB; font-size: 11px; padding: 4px 10px; border-radius: 12px; cursor: pointer;">🧩 Math Riddles</button>
+            </div>
+
+            <!-- ChatGPT Messages Container -->
+            <div id="aiTutorMessagesBox" style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; scroll-behavior: smooth;">
+              <!-- Messages dynamically rendered in ChatGPT style -->
+            </div>
+
+            <!-- ChatGPT Input Box Bar -->
+            <div style="padding: 12px 16px; background: #202123; border-top: 1px solid #4D4D4F; display: flex; flex-direction: column; gap: 6px;">
+              <div style="display: flex; gap: 8px; align-items: center; background: #40414F; border: 1px solid #565869; border-radius: 12px; padding: 6px 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+                <textarea id="aiTutorInput" placeholder="Send a message to ChatGPT..." style="flex: 1; background: transparent; border: none; outline: none; color: white; font-size: 13px; resize: none; height: 28px; max-height: 100px; font-family: inherit;" onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); window.sendAiTutorMessage(); }"></textarea>
+                <button type="button" id="aiTutorSendBtn" onclick="window.sendAiTutorMessage();" style="background: #10A37F; color: white; border: none; border-radius: 8px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s ease;">
+                  <i data-lucide="send" style="width: 14px; height: 14px;"></i>
+                </button>
+              </div>
+              <span style="font-size: 10px; color: #9B9B9B; text-align: center;">ChatGPT can produce educational explanations. Powered by OpenAI API.</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="closeChildPreviewFooterBtn">Close Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE ADD/EDIT FORM MODAL -->
+  <div class="modal-overlay hidden" id="profileFormModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h4 id="profileModalTitle">Add Child Profile</h4>
+        <button class="modal-close" id="closeProfileModalBtn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="profileFormMode" value="create">
+        <input type="hidden" id="profileFormId" value="">
+        
+        <div class="form-group">
+          <label>Child's Name</label>
+          <input type="text" placeholder="e.g. Leo, Mia" class="form-control" id="profileFormName">
+        </div>
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" placeholder="e.g. 6" class="form-control" id="profileFormAge">
+        </div>
+        <div class="form-group">
+          <label>School Grade</label>
+          <input type="text" placeholder="e.g. Grade 1" class="form-control" id="profileFormGrade">
+        </div>
+        <div class="form-group">
+          <label>Linked Device Name</label>
+          <input type="text" placeholder="e.g. Leo's iPad" class="form-control" id="profileFormDevice">
+        </div>
+        <div class="form-group">
+          <label>Age Restriction Group</label>
+          <select class="form-control" id="profileFormAgeGroup">
+            <option value="3-5">3–5 (Toddlers)</option>
+            <option value="6-8">6–8 (Early Elementary)</option>
+            <option value="9-12">9–12 (Intermediate)</option>
+            <option value="13">13+ (Teens)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Daily Limit (Minutes)</label>
+          <input type="number" value="60" class="form-control" id="profileFormLimit">
+        </div>
+        <div class="form-group">
+          <label>Avatar Seed (Dicebear name)</label>
+          <input type="text" placeholder="e.g. Leo, Mia, Liam" class="form-control" id="profileFormAvatarSeed">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger-light" id="deleteProfileFormBtn" style="margin-right: auto; display: none;">Delete Profile</button>
+        <button class="btn btn-secondary" id="cancelProfileFormBtn">Cancel</button>
+        <button class="btn btn-primary" id="saveProfileFormBtn">Save Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN VERIFICATION MODAL -->
+  <div class="modal-overlay hidden" id="pinVerificationModal" style="background-color: rgba(15, 23, 42, 0.95); backdrop-filter: blur(8px);">
+    <div class="modal-box" style="max-width: 380px; text-align: center; padding: 24px;">
+      <div class="logo-icon" style="margin: 0 auto 20px; width: 50px; height: 50px; border-radius: var(--radius-md);">
+        <i data-lucide="lock" style="width: 28px; height: 28px;"></i>
+      </div>
+      <h3 style="font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--color-text-title); margin-bottom: 8px;">Parental Verification</h3>
+      <p style="font-size: 13px; color: var(--color-text-muted); margin-bottom: 24px;">Enter your 4-digit parent security PIN to continue.</p>
+      
+      <div class="form-group" style="width: 180px; margin: 0 auto 12px;">
+        <input type="password" class="form-control" id="verificationPinInput" maxlength="4" style="letter-spacing: 0.8em; text-align: center; font-size: 24px; font-weight: 700; padding: 12px 0;">
+      </div>
+      
+      <div id="pinErrorMsg" style="color: var(--color-danger); font-size: 12px; font-weight: 600; margin-bottom: 20px; visibility: hidden;">Incorrect PIN. Try again.</div>
+      
+      <div style="display: flex; gap: 12px;">
+        <button class="btn btn-secondary" id="pinCancelBtn" style="flex: 1;">Cancel</button>
+        <button class="btn btn-primary" id="pinVerifyBtn" style="flex: 1;">Verify PIN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IN-APP BROWSER MODAL -->
+  <div class="modal-overlay hidden" id="inAppBrowserModal" style="z-index: 2100;">
+    <div class="modal-box" style="max-width: 1000px; width: 95%; height: 85vh; display: flex; flex-direction: column;">
+      <div class="modal-header" style="padding: 10px 16px; background-color: var(--color-bg-base); display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid var(--color-border); gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 8px; flex: 1; overflow: hidden;">
+          <div style="display: flex; gap: 4px; flex-shrink: 0;">
+            <button class="btn btn-secondary btn-sm" id="browserBackBtn" style="padding: 4px 8px; min-width: auto;" title="Back"><i data-lucide="arrow-left" style="width: 15px; height: 15px;"></i></button>
+            <button class="btn btn-secondary btn-sm" id="browserForwardBtn" style="padding: 4px 8px; min-width: auto;" title="Forward"><i data-lucide="arrow-right" style="width: 15px; height: 15px;"></i></button>
+            <button class="btn btn-secondary btn-sm" id="browserReloadBtn" style="padding: 4px 8px; min-width: auto;" title="Reload"><i data-lucide="rotate-cw" style="width: 15px; height: 15px;"></i></button>
+            <button class="btn btn-secondary btn-sm" id="browserHomeBtn" style="padding: 4px 8px; min-width: auto;" title="Home"><i data-lucide="home" style="width: 15px; height: 15px;"></i></button>
+          </div>
+          
+          <!-- Address Bar / Search -->
+          <div style="display: flex; align-items: center; background: white; border: 1px solid var(--color-border); padding: 5px 12px; border-radius: 6px; flex: 1; overflow: hidden; box-shadow: var(--shadow-sm);">
+            <i data-lucide="shield-check" style="width: 14px; height: 14px; color: var(--color-success); margin-right: 6px; flex-shrink: 0;"></i>
+            <input type="text" id="browserUrlInput" style="border: none; background: transparent; outline: none; font-size: 12px; color: var(--color-text-title); width: 100%; font-family: var(--font-body); font-weight: 500;" value="Loading...">
+          </div>
+        </div>
+        
+        <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+          <button class="btn btn-secondary btn-sm btn-icon" id="browserHelpBtn" style="padding: 4px 8px; background-color: var(--color-warning-light); color: var(--color-warning-hover); border-color: rgba(245,158,11,0.15);" title="Parent Portal Safety Help Guide">
+            <i data-lucide="help-circle" style="width: 15px; height: 15px;"></i>
+            <span>Help Guide</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" id="browserExternalBtn" style="padding: 4px 8px;" title="Open in default browser"><i data-lucide="external-link" style="width: 15px; height: 15px;"></i></button>
+          <button class="modal-close" id="closeBrowserBtn" style="padding: 6px; border: 1px solid var(--color-border);"><i data-lucide="x" style="width: 15px; height: 15px;"></i></button>
+        </div>
+      </div>
+      <div class="modal-body" style="flex: 1; padding: 0; position: relative; background: #fff;">
+        <webview id="inAppWebview" src="about:blank" style="width: 100%; height: 100%; border: none;"></webview>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD WEB APP / LINK MODAL (WITH GLOBE ICON) -->
+  <div class="modal-overlay hidden" id="addAppModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h4 style="display: flex; align-items: center; gap: 8px;">
+          <i data-lucide="globe" style="color: var(--color-primary);"></i>
+          <span>Add Allowed Web Application / Link</span>
+        </h4>
+        <button class="modal-close" id="closeAddAppModalBtn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>App / Website Title <span style="color:var(--color-danger);">*</span></label>
+          <input type="text" placeholder="e.g. Khan Academy, PBS Kids, Scratch, Duolingo" class="form-control" id="newAppTitle" required>
+        </div>
+        <div class="form-group">
+          <label>Website URL <span style="color:var(--color-danger);">*</span></label>
+          <input type="url" placeholder="e.g. https://www.khanacademy.org" class="form-control" id="newAppUrl" required>
+        </div>
+        <div class="form-group">
+          <label>Educational Category</label>
+          <select class="form-control" id="newAppCategory">
+            <option value="Education" selected>Education & Academics</option>
+            <option value="Games & Learning">Educational Games</option>
+            <option value="Coding & Tech">Coding & Technology</option>
+            <option value="Language">Language & Reading</option>
+            <option value="Arts & Music">Arts & Music</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Description / Note for Child</label>
+          <textarea placeholder="e.g. Approved site for daily math exercises and reading." class="form-control" id="newAppDescription" rows="2"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelAddAppModalBtn">Cancel</button>
+        <!-- Globe Icon Button -->
+        <button class="btn btn-primary btn-icon" id="saveNewAppBtn" style="background: linear-gradient(135deg, #10B981, #059669); border: none;">
+          <i data-lucide="globe"></i>
+          <span>Allow & Add Web App</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD TASK / EXERCISE MODAL -->
+  <div class="modal-overlay hidden" id="addTaskModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h4 style="display: flex; align-items: center; gap: 8px;">
+          <i data-lucide="check-square" style="color: #3B82F6;"></i>
+          <span>Assign New Task / Learning Exercise</span>
+        </h4>
+        <button class="modal-close" id="closeAddTaskModalBtn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Task Title <span style="color:var(--color-danger);">*</span></label>
+          <input type="text" placeholder="e.g. Math Addition Quiz, Read 10 mins" class="form-control" id="newTaskTitle" required>
+        </div>
+        <div class="form-group" style="display: flex; gap: 12px;">
+          <div style="flex: 1;">
+            <label>Subject / Category</label>
+            <select class="form-control" id="newTaskCategory">
+              <option value="Math" selected>Math</option>
+              <option value="Science">Science</option>
+              <option value="Coding">Coding</option>
+              <option value="Fitness">Fitness / Exercise</option>
+              <option value="Reading">Reading</option>
+              <option value="Chores">Home Chores</option>
+            </select>
+          </div>
+          <div style="flex: 1;">
+            <label>Reward Stars (Points)</label>
+            <input type="number" value="50" class="form-control" id="newTaskStars" min="10" max="500">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Task Type</label>
+          <select class="form-control" id="newTaskType" onchange="document.getElementById('taskQuestionFields').style.display = this.value==='exercise'?'block':'none';">
+            <option value="exercise" selected>Interactive Quiz / Exercise</option>
+            <option value="activity">Physical Activity / Chore</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea placeholder="e.g. Complete this short exercise to earn 50 stars!" class="form-control" id="newTaskDescription" rows="2"></textarea>
+        </div>
+
+        <div id="taskQuestionFields" style="background: #F8FAFC; border: 1px solid var(--color-border); border-radius: 8px; padding: 12px; margin-top: 10px;">
+          <h5 style="font-size: 12px; font-weight: 700; color: var(--color-text-title); margin-bottom: 8px;">Interactive Question Setup</h5>
+          <div class="form-group">
+            <label style="font-size: 11px;">Question Text</label>
+            <input type="text" placeholder="e.g. What is 12 + 15?" class="form-control" id="newTaskQuestion">
+          </div>
+          <div class="form-group">
+            <label style="font-size: 11px;">Answer Options (comma separated)</label>
+            <input type="text" placeholder="e.g. 25, 27, 30, 22" class="form-control" id="newTaskOptions">
+          </div>
+          <div class="form-group">
+            <label style="font-size: 11px;">Correct Answer</label>
+            <input type="text" placeholder="e.g. 27" class="form-control" id="newTaskCorrectAnswer">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelAddTaskModalBtn">Cancel</button>
+        <button class="btn btn-primary" id="saveNewTaskBtn">Assign Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD REWARD MODAL -->
+  <div class="modal-overlay hidden" id="addRewardModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h4 style="display: flex; align-items: center; gap: 8px;">
+          <i data-lucide="gift" style="color: #EC4899;"></i>
+          <span>Add Redeemable Star Reward</span>
+        </h4>
+        <button class="modal-close" id="closeAddRewardModalBtn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Reward Title <span style="color:var(--color-danger);">*</span></label>
+          <input type="text" placeholder="e.g. +30 Mins Screen Time, Ice Cream Trip" class="form-control" id="newRewardTitle" required>
+        </div>
+        <div class="form-group">
+          <label>Cost in Stars ⭐ <span style="color:var(--color-danger);">*</span></label>
+          <input type="number" value="100" class="form-control" id="newRewardCost" min="10" max="1000" required>
+        </div>
+        <div class="form-group">
+          <label>Reward Category / Type</label>
+          <select class="form-control" id="newRewardType">
+            <option value="screen_time">Extra Screen Time (+Minutes)</option>
+            <option value="custom" selected>Custom Parent Treat (Ice Cream, Game, etc.)</option>
+          </select>
+        </div>
+        <div class="form-group" id="rewardTimeAmountGroup">
+          <label>Extra Minutes (if screen time reward)</label>
+          <input type="number" value="20" class="form-control" id="newRewardAmount">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelAddRewardModalBtn">Cancel</button>
+        <button class="btn btn-primary" id="saveNewRewardBtn">Save Reward</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHILD TASK EXERCISE CHALLENGE MODAL (INTERACTIVE QUIZ & CONFETTI) -->
+  <div class="modal-overlay hidden" id="childTaskChallengeModal" style="z-index: 2200;">
+    <div class="modal-box" style="max-width: 480px; text-align: center; padding: 24px; border-radius: 20px;">
+      <div style="width: 56px; height: 56px; border-radius: 16px; background: #EFF6FF; color: #3B82F6; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; font-size: 28px;">
+        🎯
+      </div>
+      <h3 style="font-family: var(--font-display); font-size: 20px; font-weight: 800; color: var(--color-text-title); margin-bottom: 4px;" id="challengeTaskTitle">Math Challenge</h3>
+      <p style="font-size: 12px; color: var(--color-text-muted); margin-bottom: 20px;" id="challengeTaskDesc">Answer correctly to earn 50 Stars!</p>
+
+      <div id="challengeQuestionContainer" style="background: #F8FAFC; border: 1.5px solid #E2E8F0; border-radius: 14px; padding: 20px; margin-bottom: 20px;">
+        <h4 style="font-size: 18px; font-weight: 700; color: var(--color-text-title); margin-bottom: 16px;" id="challengeQuestionText">What is 7 + 8?</h4>
+        <div id="challengeOptionsGrid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <!-- Options rendered dynamically -->
+        </div>
+      </div>
+
+      <div id="challengeFeedbackMsg" style="font-size: 13px; font-weight: 700; margin-bottom: 16px; min-height: 20px;"></div>
+
+      <div style="display: flex; gap: 10px;">
+        <button class="btn btn-secondary" id="closeChallengeModalBtn" style="flex: 1;">Close</button>
+        <button class="btn btn-primary" id="submitChallengeAnswerBtn" style="flex: 1; background: #3B82F6; border: none;" disabled>Submit Answer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Supabase CDN Client SDK & Auth Components -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="components/validator.js"></script>
+  <script src="components/toast.js"></script>
+  <script src="components/loader.js"></script>
+  <script src="auth/supabase.js"></script>
+  <script src="auth/auth.js"></script>
+
+  <!-- Custom Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
